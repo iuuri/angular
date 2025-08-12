@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="form-box">
+    <form frm="ngForm" (ngSubmit)="calcularimc()">
+      <h2>Calculadora de IMC</h2>
+      <div>
+        <label> Digite seu peso:</label>
+        <input type="number" name="peso" id="peso" [(ngModel)]="peso">
+      </div>
+
+      <div>
+        <label> Digite seu altura:</label>
+        <input type="number" name="altura" id="altura" [(ngModel)]="altura">
+      </div>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    <div class="result-display" *ngIf="resultado">
+      <p>Seu IMC: {{resultado}}</p>
+    </div>
+
+    <!-- Quando resultado == 0 -->
+    <div class="result-display" *ngIf="resultado == 0">
+      <p>Preencha os campos acima para que seja feito o cálculo.</p>
+    </div>
+
+    <!-- Abaixo do peso -->
+    <div class="result-display" *ngIf="resultado > 0 && resultado < 18.5">
+      <p>Abaixo do peso</p>
+      <p>Seu peso está abaixo do ideal. É importante buscar orientação de um profissional de saúde para avaliar sua nutrição e garantir que seu corpo esteja recebendo todos os nutrientes necessários.</p>
+    </div>
+
+    <!-- Peso normal -->
+    <div class="result-display" *ngIf="resultado >= 18.5 && resultado < 25">
+      <p>Peso normal</p>
+      <p>Que bom que você está com o peso normal! E o melhor jeito de continuar assim é mantendo um estilo de vida ativo e uma alimentação equilibrada.</p>
+    </div>
+
+    <!-- Sobrepeso -->
+    <div class="result-display" *ngIf="resultado >= 25 && resultado < 30">
+      <p>Sobrepeso</p>
+      <p>Você está com sobrepeso. Pequenas mudanças na alimentação e na rotina de exercícios já podem trazer grandes benefícios para a saúde.</p>
+    </div>
+
+    <!-- Obesidade -->
+    <div class="result-display" *ngIf="resultado >= 30">
+      <p>Obesidade</p>
+      <p>Você está na faixa de obesidade. É fundamental procurar acompanhamento profissional para criar um plano seguro e eficaz para melhorar sua saúde e qualidade de vida.</p>
+    </div>
+
+
+
+  </div>
